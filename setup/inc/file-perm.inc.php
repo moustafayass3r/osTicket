@@ -14,8 +14,8 @@ if(!defined('SETUPINC')) die('Kwaheri!');
             <?php echo __('Please follow the instructions below to give read and write access to the web server user.');?>
             <ul>
                 <li><b><?php echo __('CLI');?></b>:<br><i class="ltr">chmod 0666  include/ost-config.php</i></li>
-                <li><b><?php echo __('Windows PowerShell');?></b>:<br><?php echo __('Add "Full Access" permission for the "Everyone" user'); ?><br>
-                <i class="ltr">icacls include\ost-config.php /grant 'Everyone:F'</i></li>
+                <li><b><?php echo __('Windows PowerShell');?></b>:<br><?php echo __('Add "Modify" permission for the IIS web server user (IIS_IUSRS, or the app pool identity for a custom app pool)'); ?><br>
+                <i class="ltr">icacls include\ost-config.php /grant IIS_IUSRS:M</i></li>
                 <li><b><?php echo __('FTP');?></b>:<br><?php echo __('Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file.');?></li>
                 <li><b><?php echo __('Cpanel');?></b>:<br><?php echo __('Click on the file, select change permission, and then giving all permissions to the file.');?></li>
             </ul>
