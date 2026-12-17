@@ -3037,7 +3037,11 @@ class HtmlThreadEntryBody extends ThreadEntryBody {
 
         // Older entries may have been stored before the sanitizer rejected
         // malformed style tags. Recheck them before rendering or exporting.
-        $body = Format::sanitize($this->body);
+        // The body is already stored entity-encoded, so sanitize without
+        // decoding again - otherwise literal text like &lt;b&gt; is
+        // rendered as markup.
+        $body = Format::safe_html(Format::localizeInlineImages($this->body),
+            array('decode' => false));
         switch ($output) {
         case 'email':
             return $body;
